@@ -1,0 +1,171 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: rgb(216, 180, 82);
+}
+.body{
+    width: 900px;
+}
+
+.parent{
+  display: flex;
+  flex-flow: row nowrap;
+  height: 100%;
+}
+
+.child1{
+    width: 40%;
+    height: 40%;
+    border: 9px solid black;
+    background-color: rgb(67, 66, 71);
+}
+
+.child2{
+    width: 40%;
+    /* height: 100%; */
+    max-height: 1500px;
+    border: 9px solid orange;
+    /* background-color: blanchedalmond; */
+
+}
+
+.child3{
+    width: 40%;
+    height: 40%;
+    border: 9px solid rgb(12, 61, 12);
+    background-color: rgb(128, 148, 99);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.child3 img  {
+    width: 100%;
+    height: 100%;
+}
+
+.child2 {
+    background-image: url("kot-v-luchah-eti-udivitelnye-kotiki.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+/* Общие стили */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Навигация */
+.site-nav {
+    background-color: #2c3e50;
+    padding: 1rem;
+    text-align: center;
+}
+
+.site-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.site-nav a:hover, .site-nav a.active {
+    color: #fdd835;
+}
+
+/* Твоя структура parent/child */
+.parent {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; /* 1 часть, 2 части, 1 часть */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.child1, .child2, .child3 {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.child1 {
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.child2 h2 {
+    color: #2c3e50;
+}
+
+.child3 img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Форма контактов */
+.contact-form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.contact-form button {
+    margin-top: 1rem;
+    padding: 10px 20px;
+    background-color: #461e07;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: #492304;
+}
+
+/* Футер */
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    color: #777;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .parent {
+        grid-template-columns: 1fr;
+        grid-auto-flow: row;
+    }
+
+    .site-nav {
+        flex-direction: column;
+        padding: 0.5rem;
+    }
+
+    .site-nav a {
+        margin: 6px 0;
+        display: block;
+    }

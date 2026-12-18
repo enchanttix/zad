@@ -1,0 +1,40 @@
+package main
+
+import (
+	"encoding/json"
+
+	//"fmt"
+	"net/http"
+)
+
+type User struct {
+	ID   int    `json:"id"`
+	Name string `json:"name"`
+	Age  int    `json:"age"`
+}
+
+var users []User
+var nextID = 10
+
+func main() {
+	http.HandleFunc("POST /users", func(w http.ResponseWriter, r *http.Request) {
+		var u User
+		if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
+			http.Error(w, "bad json", 400)
+			return
+		}
+		u.ID = nextID
+		nextID++
+		users = append(users, u)
+		w.Header().Set("content-type", "application/json")
+		w.WriteHeader(201)
+		json.NewEncoder(w).Encode(u)
+
+	})
+	http.ListenAndServe(":80", nil)
+}
+
+/*http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "Hello World!!!!!!!!!!")
+})
+http.ListenAndServe(":80", nil)*/
